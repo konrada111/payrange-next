@@ -1,25 +1,22 @@
-import { JobCard } from "@/components/job-card";
 import { JobListSkeleton } from "@/components/job-list-skeleton";
-import { getJobs } from "@/lib/api";
 import { Suspense } from "react";
+import { JobsList } from "./_components/jobs-list";
+import { JobsFilters } from "./_components/jobs-filters";
+import { JobsSearchParams } from "@/lib/search-params";
 
-async function JobsList() {
-  const jobsList = await getJobs();
+type Props = {
+  searchParams: JobsSearchParams;
+};
+
+export default function JobsPage({ searchParams }: Props) {
   return (
     <>
-      {jobsList.items.map((job) => (
-        <JobCard key={job.id} job={job} />
-      ))}
-    </>
-  );
-}
-
-export default function JobsPage() {
-  return (
-    <>
-      <h1>Jobs list</h1>
+      <h1 className="text-3xl font-bold">Jobs list</h1>
+      <Suspense fallback={"Loading..."}>
+        <JobsFilters searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={<JobListSkeleton />}>
-        <JobsList />
+        <JobsList searchParams={searchParams} />
       </Suspense>
     </>
   );
